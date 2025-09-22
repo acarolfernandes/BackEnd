@@ -1,0 +1,10 @@
+{% extends 'tarefas/base.html' %}
+{% block content %}
+<h2>{{ tarefa.titulo }}</h2>
+<p><b>Descrição:</b> {{ tarefa.descricao }}</p>
+<p><b>Prazo:</b> {{ tarefa.prazo|default:"Sem prazo" }}</p>
+<p><b>Status:</b> {% if tarefa.concluida %}✅ Concluída{% else %}⏳ Pendente{% endif %}</p>
+
+<a href="{% url 'tarefa_edit' tarefa.pk %}">✏️ Editar</a> | 
+<a href="{% url 'tarefa_delete' tarefa.pk %}">🗑️ Excluir</a>
+{% endblock %}

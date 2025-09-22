@@ -1,0 +1,15 @@
+{% extends 'tarefas/base.html' %}
+{% block content %}
+<h2>Minhas Tarefas</h2>
+<ul>
+    {% for tarefa in tarefas %}
+        <li class="{% if tarefa.concluida %}done{% endif %}">
+            <a href="{% url 'tarefa_detail' tarefa.pk %}">
+                {{ tarefa.titulo }} - Prazo: {{ tarefa.prazo|default:"Sem prazo" }}
+            </a>
+        </li>
+    {% empty %}
+        <p>Sem tarefas cadastradas!</p>
+    {% endfor %}
+</ul>
+{% endblock %}

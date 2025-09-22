@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Tarefas</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tarefas/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>📌 Gerenciador de Tarefas</h1>
+        <nav>
+            <a href="{% url 'tarefa_list' %}">Início</a>
+            <a href="{% url 'tarefa_create' %}">Nova Tarefa</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
